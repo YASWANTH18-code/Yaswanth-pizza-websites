@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAPOLI Supreme - Premium Italian Pizzeria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #0a0e27;
+            color: #ffffff;
+        }
+
+        body.light-mode {
+            background-color: #f5f0e8;
+            color: #1a1a1a;
+        }
+
+        /* ====== NAVIGATION ====== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid;
+            padding: 1rem 2rem;
+            transition: all 0.3s;
+        }
+
+        nav.dark-mode {
+            background: rgba(15, 23, 42, 0.95);
+            border-color: #ffd700;
+        }
+
+        nav.light-mode {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #d4a574;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .logo-emoji {
+            font-size: 2rem;
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo h1 {
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            font-size: 1.5rem;
+        }
+
+        .dark-mode .logo h1 {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-mode .logo h1 {
+            color: #8b4513;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .dark-mode .nav-menu button { color: #ccc; }
+        .light-mode .nav-menu button { color: #333; }
+
+        .nav-menu button::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            transition: width 0.3s;
+        }
+
+        .dark-mode .nav-menu button::after { background-color: #ffd700; }
+        .light-mode .nav-menu button::after { background-color: #d4a574; }
+
+        .dark-mode .nav-menu button:hover,
+        .dark-mode .nav-menu button.active {
+            color: #ffd700;
+        }
+
+        .light-mode .nav-menu button:hover,
+        .light-mode .nav-menu button.active {
+            color: #d4a574;
+        }
+
+        .nav-menu button:hover::after,
+        .nav-menu button.active::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .nav-icon-btn:hover { transform: scale(1.1); }
+
+        .dark-mode .nav-icon-btn { color: #ffd700; }
+        .light-mode .nav-icon-btn { color: #d4a574; }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.6rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .badge.hidden { display: none; }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover { transform: rotate(180deg); }
+
+        /* ====== MODALS ====== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal.show { display: flex; }
+
+        .dark-mode .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 3px solid #ffd700;
+        }
+
+        .light-mode .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #f5f0e8 100%);
+            border: 3px solid #d4a574;
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 95vh;
+            overflow-y: auto;
+            padding: 2rem;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid;
+        }
+
+        .dark-mode .modal-header {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .light-mode .modal-header {
+            border-color: #d4a574;
+            color: #8b4513;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .dark-mode .modal-close-btn { color: #ffd700; }
+        .light-mode .modal-close-btn { color: #d4a574; }
+
+        .modal-close-btn:hover { transform: rotate(90deg); }
+
+        /* ====== TOAST ====== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            animation: slideInRight 0.4s ease;
+            z-index: 1000;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .dark-mode .toast {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #0a0e27;
+        }
+
+        .light-mode .toast {
+            background: linear-gradient(135deg, #d4a574, #e8b896);
+            color: #fff;
+        }
+
+        /* ====== HERO ====== */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(26, 47, 90, 0.6), rgba(15, 23, 42, 0.8));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+
+        .dark-mode .hero h1 {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-mode .hero h1 {
+            color: #8b4513;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #0a0e27;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        /* ====== SECTION ====== */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+
+        .dark-mode .section-title {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-mode .section-title {
+            color: #8b4513;
+        }
+
+        /* ====== FAQ ACCORDION ====== */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid;
+        }
+
+        .dark-mode .faq-item {
+            background: rgba(26, 47, 90, 0.4);
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .light-mode .faq-item {
+            background: rgba(245, 240, 232, 0.6);
+            border-color: rgba(212, 165, 116, 0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .dark-mode .faq-question {
+            color: #ffd700;
+        }
+
+        .dark-mode .faq-question:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .light-mode .faq-question {
+            color: #8b4513;
+        }
+
+        .light-mode .faq-question:hover {
+            background: rgba(212, 165, 116, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 1.5rem;
+            padding-top: 0;
+            line-height: 1.8;
+        }
+
+        .faq-answer.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dark-mode .faq-answer {
+            color: #bbb;
+        }
+
+        .light-mode .faq-answer {
+            color: #666;
+        }
+
+        /* ====== MENU GRID ====== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .menu-card {
+            background: linear-gradient(135deg, rgba(26, 47, 90, 0.6), rgba(15, 23, 42, 0.8));
+            border-color: rgba(255, 215, 0, 0.15);
+        }
+
+        .dark-mode .menu-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .light-mode .menu-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(245, 240, 232, 0.9));
+            border-color: rgba(212, 165, 116, 0.15);
+        }
+
+        .light-mode .menu-card:hover {
+            border-color: #d4a574;
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(212, 165, 116, 0.3);
+        }
+
+        .menu-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover .menu-emoji {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .menu-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .dark-mode .menu-card h3 { color: #ffd700; }
+        .light-mode .menu-card h3 { color: #8b4513; }
+
+        .menu-price {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode .menu-price { color: #ffd700; }
+        .light-mode .menu-price { color: #d4a574; }
+
+        /* ====== TABS ====== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .tabs {
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .light-mode .tabs {
+            border-color: rgba(212, 165, 116, 0.2);
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .dark-mode .tab-btn { color: #aaa; }
+        .dark-mode .tab-btn.active {
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        .light-mode .tab-btn { color: #777; }
+        .light-mode .tab-btn.active {
+            color: #8b4513;
+            border-color: #8b4513;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ====== FORM ====== */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .dark-mode .form-group label { color: #ffd700; }
+        .light-mode .form-group label { color: #8b4513; }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 2px solid;
+            outline: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .dark-mode .form-group input,
+        .dark-mode .form-group textarea,
+        .dark-mode .form-group select {
+            background: rgba(26, 47, 90, 0.5);
+            border-color: rgba(255, 215, 0, 0.2);
+            color: #fff;
+        }
+
+        .dark-mode .form-group input:focus,
+        .dark-mode .form-group textarea:focus,
+        .dark-mode .form-group select:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .light-mode .form-group input,
+        .light-mode .form-group textarea,
+        .light-mode .form-group select {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(212, 165, 116, 0.3);
+            color: #333;
+        }
+
+        .light-mode .form-group input:focus,
+        .light-mode .form-group textarea:focus,
+        .light-mode .form-group select:focus {
+            border-color: #d4a574;
+            box-shadow: 0 0 15px rgba(212, 165, 116, 0.2);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid;
+            margin-top: 3rem;
+        }
+
+        .dark-mode footer {
+            background: rgba(15, 23, 42, 0.95);
+            color: #999;
+            border-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .light-mode footer {
+            background: rgba(255, 255, 255, 0.9);
+            color: #666;
+            border-color: rgba(212, 165, 116, 0.2);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #20ba5a);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.5rem; }
+            .floating-whatsapp { width: 50px; height: 50px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Loading -->
+    <div id="loadingPage" class="loading-page" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0e27,#1a2f5a);display:flex;align-items:center;justify-content:center;z-index:9999;animation:fadeOutUp 0.8s ease 3.5s forwards;">
+        <div style="text-align:center;">
+            <div style="font-size:5rem;margin-bottom:1rem;animation:float 3s infinite;">🍕🍕🍕</div>
+            <h1 style="font-size:3rem;font-weight:900;background:linear-gradient(135deg,#ffd700,#ffed4e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;">NAPOLI SUPREME</h1>
+            <p style="font-size:1rem;letter-spacing:0.15em;color:#aaa;">Premium Italian Pizzeria</p>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Your Cart</h2>
+                <button class="modal-close-btn" onclick="closeModal('cartModal')">✕</button>
+            </div>
+            <div id="cartDisplay"></div>
+        </div>
+    </div>
+
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👤 My Account</h2>
+                <button class="modal-close-btn" onclick="closeModal('accountModal')">✕</button>
+            </div>
+            <div id="accountContent"></div>
+        </div>
+    </div>
+
+    <div id="reservationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📅 Table Reservation</h2>
+                <button class="modal-close-btn" onclick="closeModal('reservationModal')">✕</button>
+            </div>
+            <div id="reservationContent"></div>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Admin Dashboard</h2>
+                <button class="modal-close-btn" onclick="closeModal('adminModal')">✕</button>
+            </div>
+            <div id="adminContent"></div>
+        </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="floating-whatsapp" onclick="openWhatsApp()" title="Order on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="dark-mode">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('home')">
+                <span class="logo-emoji">🍕</span>
+                <h1>NAPOLI</h1>
+            </div>
+
+            <div class="nav-menu">
+                <button class="active" onclick="scrollToSection('home')">Home</button>
+                <button onclick="scrollToSection('menu')">Menu</button>
+                <button onclick="openModal('reservationModal'); renderReservation()">Reserve</button>
+                <button onclick="scrollToSection('faq')">FAQ</button>
+            </div>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+                <button class="nav-icon-btn" onclick="openModal('accountModal'); renderAccount()">👤</button>
+                <button class="nav-icon-btn" onclick="openModal('adminModal'); renderAdminDashboard()">📊</button>
+                <button class="nav-icon-btn" onclick="openModal('cartModal'); displayCart()">🛒<span class="badge" id="cartBadge"></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div style="animation:fadeInUp 1s ease;">
+            <h1>NAPOLI STREET</h1>
+            <p>Experience authentic Italian pizzas with complete ordering, reservations & rewards</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('menu')">🍕 Order Now</button>
+                <button class="btn btn-primary" onclick="openModal('reservationModal'); renderReservation()">📅 Reserve Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="section">
+        <h2 class="section-title">Our Signature Pizzas</h2>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <h2 class="section-title">❓ Frequently Asked Questions</h2>
+        <div class="faq-container" id="faqContainer"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dark-mode">
+        <p>&copy; 2024 NAPOLI Supreme - Authentic Italian Pizzeria</p>
+        <p style="margin-top:0.5rem;font-size:0.85rem;">📍 123 Marina Street, Chennai | ☎️ +91 44 1234 5678 | 📧 hello@napoli.in</p>
+    </footer>
+
+    <script>
+const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyb8snCKYJiJYl8LKJAI8buoJh8g3XYXcCGuPJQsIZ9kVb-2OL0QWfNDbrPKcOIbstw3w/exec"; 
+       async function sendToGoogleSheet(data) {
+    try {
+        await fetch(GOOGLE_APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(data)
+        });
+
+        console.log("Data sent to Google Sheet");
+    } catch (error) {
+        console.error("Google Sheet Error:", error);
+    }
+} 
+        const pizzas = [
+            { id: 1, name: 'Margherita', price: 299, emoji: '🍅', category: 'pizza' },
+            { id: 2, name: 'Pepperoni', price: 349, emoji: '🌶️', category: 'pizza' },
+            { id: 3, name: 'Quattro Formaggi', price: 399, emoji: '🧀', category: 'pizza' },
+            { id: 4, name: 'Carbonara', price: 399, emoji: '🥓', category: 'pizza' },
+            { id: 5, name: 'Vegetariana', price: 329, emoji: '🥦', category: 'pizza' },
+            { id: 6, name: 'Diavola', price: 379, emoji: '🔥', category: 'pizza' },
+            { id: 7, name: 'BBQ Chicken', price: 389, emoji: '🍗', category: 'pizza' },
+            { id: 8, name: 'Funghi', price: 349, emoji: '🍄', category: 'pizza' },
+        ];
+
+        const faqs = [
+            { q: '🍕 What are the most popular pizzas?', a: 'Our bestsellers are Pepperoni, Margherita, and BBQ Chicken. All made with premium ingredients and authentic Italian recipes!' },
+            { q: '⏱️ What are your delivery times?', a: 'Standard delivery takes 30-45 minutes. Express delivery (30 min) available for areas within 5km. Free delivery on orders above ₹500!' },
+            { q: '🌶️ Can I customize my pizza?', a: 'Absolutely! You can choose size (Small/Medium/Large), crust type, and toppings. Our customizer shows live price updates!' },
+            { q: '💳 What payment methods do you accept?', a: 'We accept UPI, all major credit/debit cards, and cash on delivery. Digital wallet payments also supported!' },
+            { q: '⭐ Do you have a loyalty program?', a: 'Yes! Every ₹1 spent = 1 loyalty point. Collect 500 points for ₹50 OFF, 1000 for a free pizza, 2000 for a family combo!' },
+            { q: '🍷 Do you serve beverages?', a: 'Yes! Cold drinks, fresh juices, and Italian wines available. Check our menu for complete beverage options!' },
+            { q: '📅 Can I make reservations?', a: 'Yes! Book tables using our reservation system. Choose date, time, number of guests, and any special requests!' },
+            { q: '🏪 Are you open on weekends?', a: 'Yes! Open 11 AM to 10 PM, 7 days a week. Closed only on major national holidays.' },
+            { q: '👥 Do you offer group discounts?', a: 'Yes! Groups of 5+ get 10% discount. For special events, contact us for customized group packages!' },
+            { q: '🚗 Is parking available?', a: 'Free parking available for up to 20 vehicles. Valet service available on weekends!' },
+        ];
+
+        let cart = { items: [] };
+        let currentUser = null;
+        let orders = [];
+        let reservations = [];
+        let loyaltyPoints = 0;
+
+        // ====== THEME ====== 
+        function toggleTheme() {
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.classList.toggle('dark-mode');
+            document.body.classList.toggle('light-mode');
+            document.querySelector('nav').classList.toggle('dark-mode');
+            document.querySelector('nav').classList.toggle('light-mode');
+            document.querySelector('footer').classList.toggle('dark-mode');
+            document.querySelector('footer').classList.toggle('light-mode');
+            document.querySelector('.theme-toggle').textContent = isDark ? '🌙' : '☀️';
+        }
+
+        // ====== MODAL ====== 
+        function openModal(id) { document.getElementById(id).classList.add('show'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+        });
+
+        // ====== SCROLL ====== 
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ====== TOAST ====== 
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ====== FAQ ACCORDION ====== 
+        function renderFAQ() {
+            const html = faqs.map((faq, idx) => `
+                <div class="faq-item" onclick="toggleFAQ(${idx})">
+                    <div class="faq-question">
+                        <span>${faq.q}</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-${idx}">
+                        ${faq.a}
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('faqContainer').innerHTML = html;
+        }
+
+        function toggleFAQ(idx) {
+            const answer = document.getElementById(`answer-${idx}`);
+            const item = answer.parentElement;
+            answer.classList.toggle('show');
+            item.classList.toggle('active');
+        }
+
+        // ====== CART ====== 
+        function addToCart(pizzaId) {
+            const pizza = pizzas.find(p => p.id === pizzaId);
+            cart.items.push({ ...pizza, quantity: 1, id: Date.now() });
+            updateCartBadge();
+            showToast(`✅ ${pizza.name} added!`);
+        }
+
+        function updateCartBadge() {
+            const count = cart.items.length;
+            document.getElementById('cartBadge').textContent = count;
+            document.getElementById('cartBadge').classList.toggle('hidden', count === 0);
+        }
+
+        function displayCart() {
+            if (cart.items.length === 0) {
+                document.getElementById('cartDisplay').innerHTML = `
+                    <div style="text-align:center;padding:3rem;">
+                        <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
+                        <p>Your cart is empty</p>
+                        <button class="btn btn-primary" onclick="closeModal('cartModal')">Continue Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.items.reduce((s, i) => s + (i.price * i.quantity), 0);
+            const tax = Math.round(subtotal * 0.05);
+            const delivery = 50;
+            const total = subtotal + tax + delivery;
+
+            let html = '<div style="margin-bottom:2rem;">';
+            cart.items.forEach(item => {
+                html += `
+                    <div style="display:flex;justify-content:space-between;padding:1rem;border-bottom:1px solid rgba(255,215,0,0.1);">
+                        <span>${item.emoji} ${item.name}</span>
+                        <span>₹${item.price * item.quantity}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            html += `
+                <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);">
+                    <p style="display:flex;justify-content:space-between;margin-bottom:0.5rem;"><span>Subtotal:</span> <span>₹${subtotal}</span></p>
+                    <p style="display:flex;justify-content:space-between;margin-bottom:0.5rem;"><span>Tax:</span> <span>₹${tax}</span></p>
+                    <p style="display:flex;justify-content:space-between;margin-bottom:1rem;"><span>Delivery:</span> <span>₹${delivery}</span></p>
+                    <p style="display:flex;justify-content:space-between;font-weight:900;color:#ffd700;font-size:1.2rem;border-top:2px solid rgba(255,215,0,0.2);padding-top:1rem;"><span>TOTAL:</span> <span>₹${total}</span></p>
+                </div>
+                <button class="btn btn-primary" style="width:100%;margin-top:1.5rem;" onclick="checkout()">Checkout</button>
+            `;
+            document.getElementById('cartDisplay').innerHTML = html;
+        }
+
+        function checkout() {
+    if (!currentUser) {
+        openModal('accountModal');
+        renderAccount('login');
+        return;
+    }
+
+    if (cart.items.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+    }
+
+    const subtotal = cart.items.reduce((s, i) => s + (i.price * i.quantity), 0);
+    const tax = Math.round(subtotal * 0.05);
+    const delivery = 50;
+    const total = subtotal + tax + delivery;
+
+    document.getElementById('cartDisplay').innerHTML = `
+        <h3 style="margin-bottom:1.5rem;color:#ffd700;">📦 Delivery Details</h3>
+
+        <form onsubmit="handleCheckout(event)">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input 
+                    type="text" 
+                    name="name"
+                    value="${currentUser.name}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input 
+                    type="email" 
+                    name="email"
+                    value="${currentUser.email}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input 
+                    type="tel" 
+                    name="phone"
+                    value="${currentUser.phone}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea 
+                    name="deliveryAddress"
+                    placeholder="Enter your complete delivery address"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Special Instructions</label>
+                <textarea 
+                    name="specialInstructions"
+                    placeholder="Any special instructions?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select name="paymentMethod" required>
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Credit / Debit Card</option>
+                </select>
+            </div>
+
+            <div style="
+                padding:1.5rem;
+                margin:1.5rem 0;
+                border-radius:10px;
+                background:rgba(255,215,0,0.05);
+                border:2px solid rgba(255,215,0,0.2);
+            ">
+                <p>Subtotal: ₹${subtotal}</p>
+                <p>Tax: ₹${tax}</p>
+                <p>Delivery: ₹${delivery}</p>
+                <p style="
+                    font-size:1.3rem;
+                    font-weight:900;
+                    color:#ffd700;
+                    margin-top:0.8rem;
+                ">
+                    TOTAL: ₹${total}
+                </p>
+            </div>
+
+            <button 
+                type="submit" 
+                class="btn btn-primary" 
+                style="width:100%;">
+                Place Order
+            </button>
+
+        </form>
+    `;
+}
+
+async function handleCheckout(e) {
+    e.preventDefault();
+
+    const fd = new FormData(e.target);
+
+    const subtotal = cart.items.reduce((s, i) => s + (i.price * i.quantity), 0);
+    const total = subtotal + Math.round(subtotal * 0.05) + 50;
+
+    const order = {
+        id: 'NAP' + Math.random().toString().slice(2, 8).toUpperCase(),
+        items: cart.items,
+        total: total,
+        status: 'Order Placed',
+        timestamp: new Date().toLocaleString()
+    };
+
+    orders.push(order);
+
+    loyaltyPoints += Math.floor(order.total / 10);
+
+    // Send data to Google Sheets
+    await sendToGoogleSheet({
+        type: "order",
+
+        email: fd.get('email'),
+        phone: fd.get('phone'),
+
+        items: order.items
+            .map(item => `${item.name} x${item.quantity}`)
+            .join(", "),
+
+        totalAmount: order.total,
+
+        deliveryAddress: fd.get('deliveryAddress'),
+
+        specialInstructions: fd.get('specialInstructions') || '',
+
+        deliveryTime: "30-45 mins",
+
+        paymentMethod: fd.get('paymentMethod')
+    });
+
+    cart.items = [];
+
+    updateCartBadge();
+
+    closeModal('cartModal');
+
+    showToast(
+        `✅ Order #${order.id} placed! +${Math.floor(order.total / 10)} points!`
+    );
+}
+
+
+
+        // ====== ACCOUNT ====== 
+        function renderAccount(tab = 'profile') {
+            if (!currentUser) {
+                const html = `
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                        <button class="tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+                    </div>
+                    <div id="loginTab" class="tab-content active">
+                        <form onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" required placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+                        </form>
+                    </div>
+                    <div id="signupTab" class="tab-content">
+                        <form onsubmit="handleSignup(event)">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+                        </form>
+                    </div>
+                `;
+                document.getElementById('accountContent').innerHTML = html;
+                return;
+            }
+
+            const html = `
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('profile')">Profile</button>
+                    <button class="tab-btn" onclick="switchTab('orders')">Orders (${orders.length})</button>
+                    <button class="tab-btn" onclick="switchTab('reservations')">Reservations (${reservations.length})</button>
+                    <button class="tab-btn" onclick="switchTab('rewards')">Rewards</button>
+                </div>
+                <div id="profileTab" class="tab-content active" style="text-align:center;padding:2rem;">
+                    <h3>👤 ${currentUser.name}</h3>
+                    <p>📧 ${currentUser.email}</p>
+                    <p>📱 ${currentUser.phone}</p>
+                    <button class="btn btn-primary" onclick="logout()" style="width:100%;margin-top:1rem;">Logout</button>
+                </div>
+                <div id="ordersTab" class="tab-content">
+                    ${orders.length === 0 ? '<p>No orders yet</p>' : orders.map(o => `
+                        <div style="padding:1rem;border-radius:10px;background:rgba(255,215,0,0.05);margin-bottom:1rem;">
+                            <p><strong>#${o.id}</strong> - ${o.status}</p>
+                            <p>${o.items.map(i => i.name).join(', ')}</p>
+                            <p>₹${o.total} • ${o.timestamp}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="reservationsTab" class="tab-content">
+                    ${reservations.length === 0 ? '<p>No reservations yet</p>' : reservations.map(r => `
+                        <div style="padding:1rem;border-radius:10px;background:rgba(255,215,0,0.05);margin-bottom:1rem;">
+                            <p><strong>${r.date}</strong> at ${r.time} • ${r.guests} guests</p>
+                            <p>${r.status}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="rewardsTab" class="tab-content" style="text-align:center;padding:2rem;">
+                    <h2 style="font-size:2.5rem;margin:1rem 0;">⭐⭐⭐⭐⭐</h2>
+                    <h1 style="font-size:2rem;color:#ffd700;">${loyaltyPoints} Points</h1>
+                    <div style="background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);border-radius:10px;padding:1.5rem;margin-top:1.5rem;">
+                        <p>500 pts → ₹50 OFF</p>
+                        <p>1000 pts → Free Pizza</p>
+                        <p>2000 pts → Free Combo</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('accountContent').innerHTML = html;
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            currentUser = { name: 'Pizza Lover', email: fd.get('email') || 'user@email.com', phone: '+91 98765 43210' };
+            showToast('✅ Logged in!');
+            renderAccount();
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            currentUser = { name: fd.get('name') || 'User', email: fd.get('email') || 'user@email.com', phone: fd.get('phone') || '+91 98765 43210' };
+            showToast('✅ Account created!');
+            renderAccount();
+        }
+
+        function logout() {
+            currentUser = null;
+            closeModal('accountModal');
+            showToast('👋 Logged out!');
+        }
+
+        // ====== RESERVATION ====== 
+        // ====== RESERVATION ======
+function renderReservation() {
+    const today = new Date();
+    const minDate = today.toISOString().split('T')[0];
+
+    const html = `
+        <form onsubmit="handleReservation(event)">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" required min="${minDate}">
+            </div>
+
+            <div class="form-group">
+                <label>Time</label>
+                <input type="time" name="time" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Guests</label>
+                <select name="guests" required>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="4" selected>4 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="8">8 Guests</option>
+                    <option value="10+">10+ Guests</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Special Requests</label>
+                <textarea name="specialRequests" placeholder="Birthday, anniversary, etc."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+                Reserve Table
+            </button>
+        </form>
+    `;
+
+    document.getElementById('reservationContent').innerHTML = html;
+}
+
+function handleReservation(e) {
+    e.preventDefault();
+
+    const fd = new FormData(e.target);
+
+    const reservation = {
+        name: fd.get('name'),
+        email: fd.get('email'),
+        phone: fd.get('phone'),
+        date: fd.get('date'),
+        time: fd.get('time'),
+        guests: fd.get('guests'),
+        specialRequests: fd.get('specialRequests'),
+        status: 'Confirmed'
+    };
+
+    reservations.push(reservation);
+
+    // Send reservation to Google Sheets
+    sendToGoogleSheet({
+        type: "reservation",
+        name: reservation.name,
+        email: reservation.email,
+        phone: reservation.phone,
+        date: reservation.date,
+        time: reservation.time,
+        guests: reservation.guests,
+        specialRequests: reservation.specialRequests
+    });
+
+    showToast('✅ Table reserved!');
+    closeModal('reservationModal');
+}
+        // ====== ADMIN ====== 
+        function renderAdminDashboard() {
+            const totalSales = orders.reduce((s, o) => s + o.total, 0);
+            const html = `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem;">
+                    <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);text-align:center;">
+                        <div style="font-size:2rem;font-weight:900;color:#ffd700;">₹${totalSales}</div>
+                        <div style="font-size:0.85rem;text-transform:uppercase;font-weight:700;color:#aaa;">Total Sales</div>
+                    </div>
+                    <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);text-align:center;">
+                        <div style="font-size:2rem;font-weight:900;color:#ffd700;">${orders.length}</div>
+                        <div style="font-size:0.85rem;text-transform:uppercase;font-weight:700;color:#aaa;">Total Orders</div>
+                    </div>
+                    <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);text-align:center;">
+                        <div style="font-size:2rem;font-weight:900;color:#ffd700;">${reservations.length}</div>
+                        <div style="font-size:0.85rem;text-transform:uppercase;font-weight:700;color:#aaa;">Reservations</div>
+                    </div>
+                    <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);text-align:center;">
+                        <div style="font-size:2rem;font-weight:900;color:#ffd700;">${cart.items.length}</div>
+                        <div style="font-size:0.85rem;text-transform:uppercase;font-weight:700;color:#aaa;">Active Carts</div>
+                    </div>
+                </div>
+                <div style="padding:1.5rem;border-radius:10px;background:rgba(255,215,0,0.05);border:2px solid rgba(255,215,0,0.2);">
+                    <h4 style="margin-bottom:1rem;color:#ffd700;">📈 Recent Orders</h4>
+                    ${orders.length === 0 ? '<p>No orders yet</p>' : orders.slice(-5).map(o => `
+                        <p style="padding:0.5rem;border-bottom:1px solid rgba(255,215,0,0.1);">
+                            <strong>#${o.id}</strong> - ₹${o.total} - ${o.status}
+                        </p>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('adminContent').innerHTML = html;
+        }
+
+        // ====== MENU RENDER ====== 
+        function renderMenu() {
+            const html = pizzas.map(p => `
+                <div class="menu-card">
+                    <div class="menu-emoji">${p.emoji}</div>
+                    <h3>${p.name}</h3>
+                    <div class="menu-price">₹${p.price}</div>
+                    <button class="btn btn-primary" style="width:100%;" onclick="addToCart(${p.id})">Add to Cart</button>
+                </div>
+            `).join('');
+            document.getElementById('menuGrid').innerHTML = html;
+        }
+
+        // ====== WHATSAPP ====== 
+        function openWhatsApp() {
+            if (cart.items.length === 0) {
+                showToast('Add items to cart first!');
+                return;
+            }
+            let msg = 'Hi NAPOLI! I want to order:\n\n';
+            cart.items.forEach(i => msg += `${i.name} - ₹${i.price}\n`);
+            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // ====== INIT ====== 
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => document.getElementById('loadingPage').style.display = 'none', 3500);
+            renderMenu();
+            renderFAQ();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
